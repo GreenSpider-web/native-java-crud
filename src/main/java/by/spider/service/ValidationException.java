@@ -1,4 +1,4 @@
 package by.spider.service;
 
-public class ValidationException {
+public class ValidationException extends RuntimeException{
 }
