@@ -119,8 +119,7 @@ src/main/resources/
 ├── application.properties.example
 ├── db/
 │   └── schema.sql                # створення таблиць
-├── templates/                    # HTML-шаблони сторінок
-│   ├── layout.html               # спільні header/footer і навігація
+├── templates/                    # повні HTML-сторінки з плейсхолдерами {{...}}
 │   ├── home.html
 │   ├── about.html
 │   ├── support.html

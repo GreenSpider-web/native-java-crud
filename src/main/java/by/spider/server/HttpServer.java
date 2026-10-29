@@ -1,6 +1,7 @@
-package by.spider.UserHand;
+package by.spider.server;
 
 
+import by.spider.controller.Controller;
 import by.spider.view.HtmlView;
 
 import java.io.DataInputStream;
@@ -11,11 +12,11 @@ import java.net.Socket;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-public class UserHandler
+public class HttpServer
 {
     private final ExecutorService executor = Executors.newFixedThreadPool(5);
     private final int port;
-    public UserHandler(int port)
+    public HttpServer(int port)
     {
         this.port = port;
     }
@@ -36,7 +37,7 @@ public class UserHandler
     }
 
     private void processSocket(Socket socket) {
-        HttpResponseWriter writeResponse = new HttpResponseWriter();
+        HttpResponse writeResponse = new HttpResponse();
         try(
                 socket;
                 var inputStream = new DataInputStream(socket.getInputStream());

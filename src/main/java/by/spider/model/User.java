@@ -1,32 +1,28 @@
 package by.spider.model;
 
+//Додати поле createdAt, яке буде зберігати дату та час створення користувача, а також метод getCreatedAt(), який повертатиме значення цього поля.
 public class User {
-    private final String name;
-    private final String lastname;
+    private final String username;
     private final String email;
-    private final String number;
+    private final String password;
 
     public User(UserBuilder userBuilder){
-        this.name = userBuilder.name;
-        this.lastname = userBuilder.last_name;
+        this.username = userBuilder.username;
+
         this.email = userBuilder.email;
-        this.number = userBuilder.number;
+        this.password = userBuilder.password;
     }
 
-    public String getName() {
-        return name;
-    }
-
-    public String getLastname() {
-        return lastname;
+    public String getUsername() {
+        return username;
     }
 
     public String getEmail() {
         return email;
     }
 
-    public String getNumber() {
-        return number;
+    public String getPassword() {
+        return password;
     }
 
     public static UserBuilder builder(){
@@ -35,20 +31,13 @@ public class User {
 
     public static class UserBuilder
     {
-        private String name = "Unknown";
-        private String last_name = "Unknown";
-        private String email = "Unknown";
-        private String number = "";
+        private String username;
+        private String email;
+        private String password;
 
-        public UserBuilder name(String name){
-            if(name != null && !name.isBlank()){
-                this.name = name;
-            }
-            return this;
-        }
-        public UserBuilder lastname(String last_name){
-            if(last_name != null && !last_name.isBlank()){
-                this.last_name = last_name;
+        public UserBuilder username(String username){
+            if(username != null && !username.isBlank()){
+                this.username = username;
             }
             return this;
         }
@@ -58,14 +47,10 @@ public class User {
             }
             return this;
         }
-        public UserBuilder number(String number){
-            if (number.isBlank() ) {
-                throw new RuntimeException("Enter correct phone number");
+        public UserBuilder password(String password){
+            if(password != null && !password.isBlank()){
+                this.password = password;
             }
-            if(number.matches("\\d+"))
-                this.number = number;
-            else
-                throw new RuntimeException("Enter correct phone number");
             return this;
         }
         public User build(){

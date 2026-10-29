@@ -1,11 +1,11 @@
-package by.spider.UserHand;
+package by.spider.server;
 
 import java.io.IOException;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 
-public class HttpResponseWriter {
-    protected void sendHtmlResponse(OutputStream outputStream, int statusCode, String html) throws IOException {
+public class HttpResponse {
+    public void sendHtmlResponse(OutputStream outputStream, int statusCode, String html) throws IOException {
         byte[] htmlBytes = html.getBytes(StandardCharsets.UTF_8);
         String statusText = switch (statusCode) {
             case 200 -> "200 OK";

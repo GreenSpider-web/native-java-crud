@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Підтримка — Spider Game</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+</head>
+<body data-page="support">
+<header class="site-header">
+    <div class="container header-inner">
+        <a class="logo" href="/">Spider<span>Game</span></a>
+        <nav class="nav">
+            <a href="/" data-nav="home">Головна</a>
+            <a href="/about" data-nav="about">Про нас</a>
+            <a href="/support" data-nav="support">Підтримка</a>
+            <a href="/register" data-nav="register" class="nav-cta">Реєстрація</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container main">
+    <section class="page-head">
+        <h1>Підтримка</h1>
+        <p class="lead">Перегляньте часті питання або напишіть нам.</p>
+    </section>
+
+    <section class="card">
+        <h2>Часті питання</h2>
+        <details>
+            <summary>Гра не запускається. Що робити?</summary>
+            <p>Перевірте, що комп'ютер відповідає системним вимогам, і оновіть драйвери відеокарти.</p>
+        </details>
+        <details>
+            <summary>Чи потрібно реєструватися, щоб грати?</summary>
+            <p>Ні. Реєстрація не обов'язкова, гру можна завантажити з головної сторінки.</p>
+        </details>
+        <details>
+            <summary>Де зберігаються сейви?</summary>
+            <p>У папці користувача: <code>Documents/SpiderGame/saves</code>.</p>
+        </details>
+    </section>
+
+    <section class="card">
+        <h2>Написати нам</h2>
+
+        <!-- Блоки нижче порожні, якщо сервер нічого не підставив, і тоді їх не видно (.alert:empty) -->
+        <div class="alert alert-success">{{success}}</div>
+        <div class="alert alert-error">{{error}}</div>
+
+        <!--
+            method="POST" action="/support": браузер надішле POST /support
+            Атрибут name у кожного поля стає ключем у тілі запиту:
+            name=...&email=...&message=...
+        -->
+        <form class="form" method="POST" action="/support">
+            <label>
+                Ім'я
+                <input type="text" name="name" value="{{name}}" maxlength="100" required>
+            </label>
+            <label>
+                Email
+                <input type="email" name="email" value="{{email}}" maxlength="255" required>
+            </label>
+            <label>
+                Повідомлення
+                <textarea name="message" rows="6" maxlength="5000" required>{{message}}</textarea>
+            </label>
+            <button class="btn btn-primary" type="submit">Надіслати</button>
+        </form>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-inner">
+        <span>© 2026 Spider Game</span>
+        <nav>
+            <a href="/about">Про нас</a>
+            <a href="/support">Підтримка</a>
+        </nav>
+    </div>
+</footer>
+</body>
+</html>

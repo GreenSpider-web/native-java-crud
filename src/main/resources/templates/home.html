@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Головна — Spider Game</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+</head>
+<body data-page="home">
+<header class="site-header">
+    <div class="container header-inner">
+        <a class="logo" href="/">Spider<span>Game</span></a>
+        <nav class="nav">
+            <a href="/" data-nav="home">Головна</a>
+            <a href="/about" data-nav="about">Про нас</a>
+            <a href="/support" data-nav="support">Підтримка</a>
+            <a href="/register" data-nav="register" class="nav-cta">Реєстрація</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container main">
+    <section class="hero">
+        <div class="hero-text">
+            <h1>Spider Game</h1>
+            <p class="lead">
+                Пригодницька гра про павука, який плете свій шлях крізь старий занедбаний дім.
+                Досліджуй кімнати, розв'язуй головоломки і будуй павутину, щоб дістатися до горища.
+            </p>
+
+            <!-- Завантаження це звичайне посилання (GET /download), форма тут не потрібна -->
+            <a class="btn btn-primary btn-large" href="/download">Завантажити гру</a>
+
+            <p class="meta">
+                Версія <strong>{{version}}</strong> · вийшла {{releasedAt}} · завантажень: {{downloads}}
+            </p>
+            <p class="hint">Реєстрація не обов'язкова: гру можна завантажити одразу.</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+            <svg viewBox="0 0 200 200">
+                <g fill="none" stroke="currentColor" stroke-width="1.5" opacity=".5">
+                    <circle cx="100" cy="100" r="20"/>
+                    <circle cx="100" cy="100" r="45"/>
+                    <circle cx="100" cy="100" r="70"/>
+                    <circle cx="100" cy="100" r="95"/>
+                    <path d="M100 5V195M5 100H195M33 33L167 167M167 33L33 167"/>
+                </g>
+                <circle cx="100" cy="100" r="9" fill="currentColor"/>
+            </svg>
+        </div>
+    </section>
+
+    <section class="features">
+        <article class="card">
+            <h2>Відкритий світ</h2>
+            <p>Понад 30 кімнат, кожна зі своїми секретами і мешканцями.</p>
+        </article>
+        <article class="card">
+            <h2>Головоломки</h2>
+            <p>Використовуй павутину як міст, пастку чи важіль.</p>
+        </article>
+        <article class="card">
+            <h2>Безкоштовно</h2>
+            <p>Без реклами й мікротранзакцій. Просто завантаж і грай.</p>
+        </article>
+    </section>
+
+    <section class="requirements card">
+        <h2>Системні вимоги</h2>
+        <ul>
+            <li>Windows 10 / macOS 12 / Linux</li>
+            <li>4 ГБ оперативної пам'яті</li>
+            <li>500 МБ вільного місця</li>
+        </ul>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-inner">
+        <span>© 2026 Spider Game</span>
+        <nav>
+            <a href="/about">Про нас</a>
+            <a href="/support">Підтримка</a>
+        </nav>
+    </div>
+</footer>
+</body>
+</html>

@@ -1,9 +1,9 @@
-package by.spider.UserDao;
+package by.spider.config;
 
 import java.io.IOException;
 import java.util.Properties;
-
-public class PropertiesUtil {
+//Бракує читання змінних середовища
+public class AppConfig {
     static Properties PROPERTIES = new Properties();
 
     static{
@@ -11,7 +11,7 @@ public class PropertiesUtil {
     }
 
     private static void loadProperties() {
-        try (var inputStream = PropertiesUtil.class.getClassLoader()
+        try (var inputStream = AppConfig.class.getClassLoader()
                 .getResourceAsStream("application.properties")) {
             if (inputStream == null) {
                 throw new IllegalStateException("Проблеми з доступом");
@@ -23,12 +23,12 @@ public class PropertiesUtil {
         }
     }
 
-    public static String get(String key){
+    public String get(String key){
         return PROPERTIES.getProperty(key);
     }
 
 
 
 
-    private PropertiesUtil(){}
+    public AppConfig(){}
 }

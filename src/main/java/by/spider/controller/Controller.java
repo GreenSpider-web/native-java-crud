@@ -1,6 +1,7 @@
-package by.spider.UserHand;
+package by.spider.controller;
 
-import by.spider.UserDao.UserDao;
+import by.spider.repository.UserDao;
+import by.spider.server.HttpResponse;
 import by.spider.model.User;
 import by.spider.view.HtmlView;
 
@@ -8,11 +9,10 @@ import java.io.IOException;
 import java.io.OutputStream;
 import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
-import java.util.List;
 
 public class Controller
 {
-    void handlePOST(String body, OutputStream outputStream) {
+    public void handlePOST(String body, OutputStream outputStream) {
         User.UserBuilder builder = User.builder();
 
         for (String pair : body.split("&")) {
@@ -27,13 +27,12 @@ public class Controller
             String value = URLDecoder.decode(keyValue[1], StandardCharsets.UTF_8);
 
             switch (key) {
-                case "name" -> builder.name(value);
-                case "lastname" -> builder.lastname(value);
+                case "username" -> builder.username(value);
                 case "email" -> builder.email(value);
-                case "number" -> builder.number(value);
+                case "password" -> builder.password(value);
             }
         }
-        HttpResponseWriter writeResponse = new HttpResponseWriter();
+        HttpResponse writeResponse = new HttpResponse();
         try {
             User user = builder.build();
             UserDao.handleUserPOST(user);
@@ -47,20 +46,13 @@ public class Controller
             }
         }
     }
-    void handleGet(OutputStream outputStream, String path) {
-        HttpResponseWriter writeResponse = new HttpResponseWriter();
+    public void handleGet(OutputStream outputStream, String path) {
+        HttpResponse writeResponse = new HttpResponse();
         try {
             if (path.equalsIgnoreCase("/") || path.equalsIgnoreCase("/register")) {
                 writeResponse.sendHtmlResponse(outputStream, 200, HtmlView.renderRegistrationForm());
                 return;
             }
-
-            if (path.equalsIgnoreCase("/allUsers")) {
-                List<User> users = UserDao.getListUsers();
-                writeResponse.sendHtmlResponse(outputStream, 200, HtmlView.renderUserList(users));
-                return;
-            }
-
             writeResponse.sendHtmlResponse(outputStream, 404, HtmlView.notFound());
         } catch (Exception e) {
             e.printStackTrace();

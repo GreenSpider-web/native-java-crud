@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Реєстрація — Spider Game</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+</head>
+<body data-page="register">
+<header class="site-header">
+    <div class="container header-inner">
+        <a class="logo" href="/">Spider<span>Game</span></a>
+        <nav class="nav">
+            <a href="/" data-nav="home">Головна</a>
+            <a href="/about" data-nav="about">Про нас</a>
+            <a href="/support" data-nav="support">Підтримка</a>
+            <a href="/register" data-nav="register" class="nav-cta">Реєстрація</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container main">
+    <section class="page-head narrow">
+        <h1>Реєстрація</h1>
+        <p class="lead">Акаунт не обов'язковий, але з ним ви отримуватимете новини про оновлення.</p>
+    </section>
+
+    <section class="card narrow">
+        <div class="alert alert-success">{{success}}</div>
+        <div class="alert alert-error">{{error}}</div>
+
+        <!--
+            Тіло POST /register:
+            username=...&email=...&password=...&passwordConfirm=...
+            Пароль ніколи не підставляємо назад у value: користувач вводить його заново.
+        -->
+        <form class="form" method="POST" action="/register">
+            <label>
+                Ім'я користувача
+                <input type="text" name="username" value="{{username}}"
+                       minlength="3" maxlength="50" pattern="[A-Za-z0-9_]+"
+                       title="Латинські літери, цифри та _" required>
+            </label>
+            <label>
+                Email
+                <input type="email" name="email" value="{{email}}" maxlength="255" required>
+            </label>
+            <label>
+                Пароль
+                <input type="password" name="password" minlength="8" autocomplete="new-password" required>
+            </label>
+            <label>
+                Повторіть пароль
+                <input type="password" name="passwordConfirm" minlength="8" autocomplete="new-password" required>
+            </label>
+            <button class="btn btn-primary" type="submit">Зареєструватися</button>
+        </form>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-inner">
+        <span>© 2026 Spider Game</span>
+        <nav>
+            <a href="/about">Про нас</a>
+            <a href="/support">Підтримка</a>
+        </nav>
+    </div>
+</footer>
+</body>
+</html>
